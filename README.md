@@ -62,3 +62,19 @@ Asynchronous-FIFO/
 ├── .gitignore
 └── README.md
 ```
+
+
+## Implementation Progress
+
+- [x] Binary pointer design and simulation
+- [x] Binary-to-Gray code converter and simulation
+- [ ] Read pointer design
+- [ ] Write pointer integration
+- [ ] Two-flop synchronizer design
+- [ ] FIFO memory design
+- [ ] Full and empty flag generation
+- [ ] Complete asynchronous FIFO integration
+- [ ] Functional verification
+- [ ] RTL synthesis
+- [ ] Static timing analysis
+- [ ] Physical design and layout generation
