@@ -48,3 +48,17 @@ The write logic operates using the write clock (`wr_clk`), while the read logic 
 | Physical Design | OpenROAD |
 | Layout Visualization | KLayout |
 | Operating Environment | Ubuntu (WSL) |
+
+
+## Project Directory Structure
+
+```text
+Asynchronous-FIFO/
+│
+├── binary_pointer.v
+├── bin_to_gray.v
+├── tb_binary_pointer.v
+├── tb_bin_to_gray.v
+├── .gitignore
+└── README.md
+```
