@@ -19,3 +19,17 @@ The design will be developed progressively, covering RTL design, functional veri
 - FIFO memory with independent read and write operations.
 - Functional verification using Verilog testbenches.
 - RTL synthesis, timing analysis, and physical design using open-source EDA tools.
+
+
+## Architecture
+
+The asynchronous FIFO consists of the following main blocks:
+
+1. **FIFO Memory:** Stores the data written into the FIFO and provides data during read operations.
+2. **Write Pointer:** Tracks the memory location where the next data word will be written.
+3. **Read Pointer:** Tracks the memory location from which the next data word will be read.
+4. **Binary-to-Gray Converter:** Converts binary pointers into Gray code to support safer clock-domain crossing.
+5. **Synchronizers:** Transfer Gray-coded pointers between the independent clock domains using two-stage synchronization.
+6. **Status Logic:** Generates the full and empty flags to prevent invalid write and read operations.
+
+The write logic operates using the write clock (`wr_clk`), while the read logic operates using the read clock (`rd_clk`).
