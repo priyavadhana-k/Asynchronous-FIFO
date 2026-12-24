@@ -33,3 +33,18 @@ The asynchronous FIFO consists of the following main blocks:
 6. **Status Logic:** Generates the full and empty flags to prevent invalid write and read operations.
 
 The write logic operates using the write clock (`wr_clk`), while the read logic operates using the read clock (`rd_clk`).
+
+
+## Tools and Technologies
+
+| Category | Tools / Languages |
+|---|---|
+| Hardware Description Language | Verilog HDL |
+| Simulation | Icarus Verilog |
+| Waveform Analysis | GTKWave |
+| Version Control | Git |
+| Repository Hosting | GitHub |
+| Synthesis | Yosys |
+| Physical Design | OpenROAD |
+| Layout Visualization | KLayout |
+| Operating Environment | Ubuntu (WSL) |
