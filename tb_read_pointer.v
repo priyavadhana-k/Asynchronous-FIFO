@@ -9,6 +9,8 @@ module tb_read_pointer;
 
     wire [4:0] rd_bin;
     wire [4:0] rd_gray;
+    wire [4:0] rd_bin_next;
+    wire [4:0] rd_gray_next;
 
     read_pointer uut (
         .rd_clk(rd_clk),
@@ -16,7 +18,9 @@ module tb_read_pointer;
         .rd_en(rd_en),
         .empty(empty),
         .rd_bin(rd_bin),
-        .rd_gray(rd_gray)
+        .rd_gray(rd_gray),
+        .rd_bin_next(rd_bin_next),
+        .rd_gray_next(rd_gray_next)
     );
 
     initial begin
@@ -25,9 +29,9 @@ module tb_read_pointer;
     end
 
     initial begin
-
-        $monitor("Time=%0t | Reset=%b | Read Enable=%b | Empty=%b | Binary=%b | Gray=%b",
-                 $time, rst_n, rd_en, empty, rd_bin, rd_gray);
+        $monitor("Time=%0t | Reset=%b | Enable=%b | Empty=%b | Bin=%b | Gray=%b | Bin Next=%b | Gray Next=%b",
+                 $time, rst_n, rd_en, empty,
+                 rd_bin, rd_gray, rd_bin_next, rd_gray_next);
 
         rst_n = 0;
         rd_en = 0;
@@ -46,7 +50,6 @@ module tb_read_pointer;
         #20 empty = 0;
 
         #20 $finish;
-
     end
 
 endmodule

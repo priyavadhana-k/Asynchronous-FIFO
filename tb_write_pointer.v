@@ -9,6 +9,8 @@ module tb_write_pointer;
 
     wire [4:0] wr_bin;
     wire [4:0] wr_gray;
+    wire [4:0] wr_bin_next;
+    wire [4:0] wr_gray_next;
 
     write_pointer uut (
         .wr_clk(wr_clk),
@@ -16,7 +18,9 @@ module tb_write_pointer;
         .wr_en(wr_en),
         .full(full),
         .wr_bin(wr_bin),
-        .wr_gray(wr_gray)
+        .wr_gray(wr_gray),
+        .wr_bin_next(wr_bin_next),
+        .wr_gray_next(wr_gray_next)
     );
 
     initial begin
@@ -25,9 +29,9 @@ module tb_write_pointer;
     end
 
     initial begin
-
-        $monitor("Time=%0t | Reset=%b | Write Enable=%b | Full=%b | Binary=%b | Gray=%b",
-                 $time, rst_n, wr_en, full, wr_bin, wr_gray);
+        $monitor("Time=%0t | Reset=%b | Enable=%b | Full=%b | Bin=%b | Gray=%b | Bin Next=%b | Gray Next=%b",
+                 $time, rst_n, wr_en, full,
+                 wr_bin, wr_gray, wr_bin_next, wr_gray_next);
 
         rst_n = 0;
         wr_en = 0;
@@ -44,7 +48,6 @@ module tb_write_pointer;
         #20 full = 0;
 
         #20 $finish;
-
     end
 
 endmodule
