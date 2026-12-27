@@ -57,6 +57,11 @@ module tb_async_fifo_cdc;
         .full(full),
         .empty(empty)
     );
+    // Waveform generation
+    initial begin
+        $dumpfile("async_fifo_cdc_wave.vcd");
+        $dumpvars(0, tb_async_fifo_cdc);
+    end
 
     initial begin
         rst_n = 0;
