@@ -1,0 +1,357 @@
+$date
+	Sun Dec 27 16:58:43 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_async_fifo_wave $end
+$var wire 1 ! full $end
+$var wire 1 " empty $end
+$var wire 8 # data_out [7:0] $end
+$var reg 8 $ data_in [7:0] $end
+$var reg 1 % rd_clk $end
+$var reg 1 & rd_en $end
+$var reg 1 ' rst_n $end
+$var reg 1 ( wr_clk $end
+$var reg 1 ) wr_en $end
+$scope module uut $end
+$var wire 8 * data_in [7:0] $end
+$var wire 1 + rd_accept $end
+$var wire 1 % rd_clk $end
+$var wire 1 & rd_en $end
+$var wire 1 ' rst_n $end
+$var wire 1 , wr_accept $end
+$var wire 1 ( wr_clk $end
+$var wire 1 ) wr_en $end
+$var wire 5 - wr_gray_sync [4:0] $end
+$var wire 5 . wr_gray_next [4:0] $end
+$var wire 5 / wr_gray [4:0] $end
+$var wire 5 0 wr_bin_next [4:0] $end
+$var wire 5 1 wr_bin [4:0] $end
+$var wire 4 2 wr_addr [3:0] $end
+$var wire 5 3 rd_gray_sync [4:0] $end
+$var wire 5 4 rd_gray_next [4:0] $end
+$var wire 5 5 rd_gray [4:0] $end
+$var wire 5 6 rd_bin_next [4:0] $end
+$var wire 5 7 rd_bin [4:0] $end
+$var wire 4 8 rd_addr [3:0] $end
+$var wire 1 ! full $end
+$var wire 1 " empty $end
+$var wire 8 9 data_out [7:0] $end
+$scope module empty_check $end
+$var wire 1 % rd_clk $end
+$var wire 1 ' rst_n $end
+$var wire 5 : wr_gray_sync [4:0] $end
+$var wire 5 ; rd_gray_next [4:0] $end
+$var reg 1 " empty $end
+$upscope $end
+$scope module fifo_mem $end
+$var wire 8 < data_in [7:0] $end
+$var wire 4 = rd_addr [3:0] $end
+$var wire 1 % rd_clk $end
+$var wire 1 + rd_en $end
+$var wire 4 > wr_addr [3:0] $end
+$var wire 1 ( wr_clk $end
+$var wire 1 , wr_en $end
+$var reg 8 ? data_out [7:0] $end
+$upscope $end
+$scope module full_check $end
+$var wire 1 ' rst_n $end
+$var wire 1 ( wr_clk $end
+$var wire 5 @ wr_gray_next [4:0] $end
+$var wire 5 A rd_gray_sync [4:0] $end
+$var reg 1 ! full $end
+$upscope $end
+$scope module read_ptr $end
+$var wire 1 " empty $end
+$var wire 1 B rd_accept $end
+$var wire 1 % rd_clk $end
+$var wire 1 & rd_en $end
+$var wire 5 C rd_gray [4:0] $end
+$var wire 5 D rd_gray_next [4:0] $end
+$var wire 1 ' rst_n $end
+$var wire 5 E rd_bin_next [4:0] $end
+$var reg 5 F rd_bin [4:0] $end
+$upscope $end
+$scope module sync_rd_ptr $end
+$var wire 5 G async_in [4:0] $end
+$var wire 1 ( clk $end
+$var wire 1 ' rst_n $end
+$var reg 5 H sync_out [4:0] $end
+$var reg 5 I sync_stage1 [4:0] $end
+$upscope $end
+$scope module sync_wr_ptr $end
+$var wire 1 % clk $end
+$var wire 1 ' rst_n $end
+$var wire 5 J async_in [4:0] $end
+$var reg 5 K sync_out [4:0] $end
+$var reg 5 L sync_stage1 [4:0] $end
+$upscope $end
+$scope module write_ptr $end
+$var wire 1 ! full $end
+$var wire 1 ' rst_n $end
+$var wire 1 M wr_accept $end
+$var wire 1 ( wr_clk $end
+$var wire 1 ) wr_en $end
+$var wire 5 N wr_gray [4:0] $end
+$var wire 5 O wr_gray_next [4:0] $end
+$var wire 5 P wr_bin_next [4:0] $end
+$var reg 5 Q wr_bin [4:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 Q
+b0 P
+b0 O
+b0 N
+0M
+b0 L
+b0 K
+b0 J
+b0 I
+b0 H
+b0 G
+b0 F
+b0 E
+b0 D
+b0 C
+0B
+b0 A
+b0 @
+bx ?
+b0 >
+b0 =
+b0 <
+b0 ;
+b0 :
+bx 9
+b0 8
+b0 7
+b0 6
+b0 5
+b0 4
+b0 3
+b0 2
+b0 1
+b0 0
+b0 /
+b0 .
+b0 -
+0,
+0+
+b0 *
+0)
+0(
+0'
+0&
+0%
+b0 $
+bx #
+1"
+0!
+$end
+#5000
+1(
+#7000
+1%
+#10000
+0(
+#14000
+0%
+#15000
+1(
+#20000
+0(
+1'
+#21000
+1%
+#25000
+1(
+#28000
+0%
+#30000
+0(
+#35000
+1(
+1%
+#40000
+b1 .
+b1 @
+b1 O
+1,
+b1 0
+b1 P
+1M
+1)
+b10100101 $
+b10100101 *
+b10100101 <
+0(
+#42000
+0%
+#45000
+b11 .
+b11 @
+b11 O
+b1 /
+b1 J
+b1 N
+b1 2
+b1 >
+b10 0
+b10 P
+b1 1
+b1 Q
+1(
+#49000
+b1 L
+1%
+#50000
+b1 .
+b1 @
+b1 O
+0,
+b1 0
+b1 P
+0M
+0)
+0(
+#55000
+1(
+#56000
+0%
+#60000
+0(
+#63000
+b1 -
+b1 :
+b1 K
+1%
+#65000
+1(
+#70000
+0(
+0%
+#75000
+1(
+#77000
+0"
+1%
+#80000
+0(
+#84000
+b1 4
+b1 ;
+b1 D
+1+
+b1 6
+b1 E
+1B
+1&
+0%
+#85000
+1(
+#90000
+0(
+#91000
+0B
+0+
+b1 4
+b1 ;
+b1 D
+b1 5
+b1 C
+b1 G
+b1 8
+b1 =
+1"
+b1 6
+b1 E
+b1 7
+b1 F
+b10100101 #
+b10100101 9
+b10100101 ?
+1%
+#95000
+b1 I
+1(
+#98000
+0&
+0%
+#100000
+0(
+#105000
+b1 3
+b1 A
+b1 H
+1(
+1%
+#110000
+0(
+#112000
+0%
+#115000
+1(
+#119000
+1%
+#120000
+0(
+#125000
+1(
+#126000
+0%
+#130000
+0(
+#133000
+1%
+#135000
+1(
+#140000
+0(
+0%
+#145000
+1(
+#147000
+1%
+#150000
+0(
+#154000
+0%
+#155000
+1(
+#160000
+0(
+#161000
+1%
+#165000
+1(
+#168000
+0%
+#170000
+0(
+#175000
+1(
+1%
+#180000
+0(
+#182000
+0%
+#185000
+1(
+#189000
+1%
+#190000
+0(
+#195000
+1(
+#196000
+0%
+#200000
+0(
