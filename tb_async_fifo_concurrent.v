@@ -50,6 +50,11 @@ module tb_async_fifo_concurrent;
         .full(full),
         .empty(empty)
     );
+    // Waveform generation
+    initial begin
+        $dumpfile("async_fifo_concurrent_wave.vcd");
+        $dumpvars(0, tb_async_fifo_concurrent);
+    end
     // Initialize signals and expected data
     initial begin
         rst_n = 0;
