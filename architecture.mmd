@@ -1,0 +1,69 @@
+flowchart TB
+    subgraph W["WRITE CLOCK DOMAIN — wr_clk"]
+        WP["Write Pointer Logic<br/>write_pointer.v"]
+        FF["Full Flag Detection<br/>fifo_full.v"]
+        WA["Write Address<br/>wr_addr = wr_bin[3:0]"]
+    end
+
+    subgraph R["READ CLOCK DOMAIN — rd_clk"]
+        RP["Read Pointer Logic<br/>read_pointer.v"]
+        EF["Empty Flag Detection<br/>fifo_empty.v"]
+        RA["Read Address<br/>rd_addr = rd_bin[3:0]"]
+    end
+
+    subgraph CDC["CLOCK DOMAIN CROSSING"]
+        SYNCW["Two-Stage Synchronizer<br/>wr_gray → wr_gray_sync<br/>Clocked by rd_clk"]
+        SYNCR["Two-Stage Synchronizer<br/>rd_gray → rd_gray_sync<br/>Clocked by wr_clk"]
+    end
+
+    subgraph CTRL["TOP-LEVEL MEMORY ENABLE CONTROL — async_fifo.v"]
+        WCTRL["Write Accept<br/>wr_accept = wr_en && !full"]
+        RCTRL["Read Accept<br/>rd_accept = rd_en && !empty"]
+    end
+
+    MEM["DUAL-CLOCK FIFO MEMORY<br/>fifo_memory.v<br/>8-bit data × 16 locations"]
+
+    WP -->|"wr_gray"| SYNCW
+    SYNCW -->|"wr_gray_sync"| EF
+    RP -->|"rd_gray"| SYNCR
+    SYNCR -->|"rd_gray_sync"| FF
+
+    WP -->|"wr_gray_next"| FF
+    RP -->|"rd_gray_next"| EF
+
+    FF -->|"full"| WP
+    EF -->|"empty"| RP
+
+    WP --> WA
+    RP --> RA
+    WA -->|"wr_addr"| MEM
+    RA -->|"rd_addr"| MEM
+
+    WI["wr_en"] --> WCTRL
+    FF -->|"full"| WCTRL
+    WCTRL -->|"wr_accept"| MEM
+
+    RI["rd_en"] --> RCTRL
+    EF -->|"empty"| RCTRL
+    RCTRL -->|"rd_accept"| MEM
+
+    IN["data_in [7:0]"] --> MEM
+    MEM --> OUT["data_out [7:0]"]
+
+    WC["wr_clk"] --> WP
+    WC --> FF
+    WC --> SYNCR
+    WC --> MEM
+
+    RC["rd_clk"] --> RP
+    RC --> EF
+    RC --> SYNCW
+    RC --> MEM
+
+    RESET["rst_n — active-low reset"]
+    RESET -.-> WP
+    RESET -.-> RP
+    RESET -.-> FF
+    RESET -.-> EF
+    RESET -.-> SYNCW
+    RESET -.-> SYNCR
