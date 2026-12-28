@@ -1,0 +1,23 @@
+ASYNCHRONOUS FIFO - TIMING SUMMARY
+=================================
+
+Source: OpenROAD 6_finish.rpt and 6_report.json
+
+Setup Timing:
+- Worst Slack: +8.65025 ns
+- WNS: 0.00 ns
+- TNS: 0.00 ns
+- Setup Violations: 0
+
+Hold Timing:
+- Hold Violations: 0
+- Hold Path Slack: +0.01 ns
+
+Clock:
+- Setup Skew (rd_clk): 0.10 ns
+- Setup Skew (wr_clk): 0.10 ns
+- Overall setup skew (JSON): 0.103396 ns
+
+Note:
+These are results from the OpenROAD implementation flow.
+They do not constitute complete silicon signoff or CDC verification.

@@ -1,0 +1,20 @@
+ASYNCHRONOUS FIFO - POWER SUMMARY
+=================================
+
+Source: OpenROAD 6_finish.rpt and 6_report.json
+
+Estimated Power:
+- Internal Power: 0.408865 mW
+- Switching Power: 0.223190 mW
+- Leakage Power: 0.0376992 mW
+- Total Power: 0.669754 mW
+
+Power Distribution:
+- Internal: 61.05%
+- Switching: 33.32%
+- Leakage: 5.63%
+
+Note:
+Power values are estimates from the OpenROAD implementation
+flow under its configured analysis conditions.
+These are not measured silicon power values.

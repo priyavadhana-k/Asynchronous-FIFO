@@ -1,0 +1,25 @@
+ASYNCHRONOUS FIFO - AREA SUMMARY
+================================
+
+Source: OpenROAD 6_report.json
+
+Final Physical Design:
+- Standard-Cell Instance Count: 1055
+- Standard-Cell Area: 1696.28
+- Core Area: 3474.49
+- Die Area: 3771.8
+- Standard-Cell Utilization: 48.821%
+- Macro Count: 0
+- I/O Count: 23
+
+Synthesis Reference:
+- Technology-Mapped Cell Count: 913
+- Synthesized Chip Area: 1588.552
+- Sequential Cell Count: 168
+- Sequential Area: 785.232
+- Sequential Area Percentage: 49.43%
+
+Note:
+Area values are reported in the flow's area units.
+Synthesis and final physical-design area differ because
+physical implementation introduces additional cells.

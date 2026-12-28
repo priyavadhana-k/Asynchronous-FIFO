@@ -1,0 +1,66 @@
+OpenROAD ad808fd83c0766ab5e0401381d56d485e92b2845 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+Deleted 0 routing obstructions
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/priyavadhana/OpenROAD-flow-scripts/flow/platforms/nangate45/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation async_fifo (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 3184 rc segments
+[INFO RCX-0439] Coupling Cap extraction async_fifo ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 49% of 5261 wires extracted
+[INFO RCX-0442] 100% of 5261 wires extracted
+[INFO RCX-0045] Extract 1152 nets, 4166 rsegs, 4166 caps, 7446 ccs
+[INFO RCX-0443] 1152 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0073] Using bump pattern with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with an reduction factor of 3x.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.10e+00 V
+Worstcase voltage: 1.10e+00 V
+Average voltage  : 1.10e+00 V
+Average IR drop  : 3.15e-04 V
+Worstcase IR drop: 8.43e-04 V
+Percentage drop  : 0.08 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0073] Using bump pattern with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with an reduction factor of 3x.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.52e-03 V
+Average voltage  : 8.33e-04 V
+Average IR drop  : 8.33e-04 V
+Worstcase IR drop: 1.52e-03 V
+Percentage drop  : 0.14 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                              1087    1778.21
+  Tap cell                                 84      22.34
+  Buffer                                   52      89.91
+  Clock buffer                             20      26.60
+  Timing Repair Buffer                     23      21.01
+  Inverter                                105      65.97
+  Clock inverter                           15      11.17
+  Sequential cell                         168     789.22
+  Multi-Input combinational cell          588     670.05
+  Total                                  2142    3474.49
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 1696 u^2 49% utilization.
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/final_routing.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/final_placement.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/final_ir_drop.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/final_clocks.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/final_resizer.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/cts_wr_clk.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/nangate45/async_fifo/base/cts_rd_clk.webp.png
+Elapsed time: 0:03.74[h:]min:sec. CPU time: user 2.58 sys 0.48 (81%). Peak memory: 330728KB.

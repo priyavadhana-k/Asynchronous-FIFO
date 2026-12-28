@@ -1,0 +1,606 @@
+
+==========================================================================
+resizer report_tns
+--------------------------------------------------------------------------
+tns 0.00
+
+==========================================================================
+resizer report_wns
+--------------------------------------------------------------------------
+wns 0.00
+
+==========================================================================
+resizer report_worst_slack
+--------------------------------------------------------------------------
+worst slack 8.54
+
+==========================================================================
+resizer report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: sync_wr_ptr.sync_stage1[4]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by rd_clk)
+Endpoint: sync_wr_ptr.sync_out[4]$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by rd_clk)
+Path Group: rd_clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock rd_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ sync_wr_ptr.sync_stage1[4]$_DFF_PN0_/CK (DFFR_X1)
+     1    0.73    0.01    0.08    0.08 v sync_wr_ptr.sync_stage1[4]$_DFF_PN0_/Q (DFFR_X1)
+                                         sync_wr_ptr.sync_stage1[4] (net)
+                  0.01    0.00    0.08 v hold10/A (CLKBUF_X1)
+     1    1.10    0.01    0.03    0.11 v hold10/Z (CLKBUF_X1)
+                                         net10 (net)
+                  0.01    0.00    0.11 v sync_wr_ptr.sync_out[4]$_DFF_PN0_/D (DFFR_X1)
+                                  0.11   data arrival time
+
+                  0.00    0.00    0.00   clock rd_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.10    0.10   clock uncertainty
+                          0.00    0.10   clock reconvergence pessimism
+                                  0.10 ^ sync_wr_ptr.sync_out[4]$_DFF_PN0_/CK (DFFR_X1)
+                          0.00    0.10   library hold time
+                                  0.10   data required time
+-----------------------------------------------------------------------------
+                                  0.10   data required time
+                                 -0.11   data arrival time
+-----------------------------------------------------------------------------
+                                  0.01   slack (MET)
+
+
+Startpoint: fifo_mem.memory[3][2]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by wr_clk)
+Endpoint: fifo_mem.memory[3][2]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by wr_clk)
+Path Group: wr_clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock wr_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ fifo_mem.memory[3][2]$_DFFE_PP_/CK (DFF_X1)
+     1    1.63    0.01    0.08    0.08 v fifo_mem.memory[3][2]$_DFFE_PP_/Q (DFF_X1)
+                                         fifo_mem.memory[3][2] (net)
+                  0.01    0.00    0.08 v _1103_/A (INV_X1)
+     2    3.39    0.01    0.02    0.09 ^ _1103_/ZN (INV_X1)
+                                         _0351_ (net)
+                  0.01    0.00    0.09 ^ _1532_/B1 (OAI21_X1)
+     1    1.10    0.01    0.01    0.11 v _1532_/ZN (OAI21_X1)
+                                         _0084_ (net)
+                  0.01    0.00    0.11 v fifo_mem.memory[3][2]$_DFFE_PP_/D (DFF_X1)
+                                  0.11   data arrival time
+
+                  0.00    0.00    0.00   clock wr_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.10    0.10   clock uncertainty
+                          0.00    0.10   clock reconvergence pessimism
+                                  0.10 ^ fifo_mem.memory[3][2]$_DFFE_PP_/CK (DFF_X1)
+                          0.00    0.10   library hold time
+                                  0.10   data required time
+-----------------------------------------------------------------------------
+                                  0.10   data required time
+                                 -0.11   data arrival time
+-----------------------------------------------------------------------------
+                                  0.01   slack (MET)
+
+
+
+==========================================================================
+resizer report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rd_en (input port clocked by rd_clk)
+Endpoint: empty_check.empty$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by rd_clk)
+Path Group: rd_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock rd_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          1.00    1.00 ^ input external delay
+     1    1.16    0.00    0.00    1.00 ^ rd_en (in)
+                                         rd_en (net)
+                  0.00    0.00    1.00 ^ input1/A (BUF_X1)
+     1    1.78    0.01    0.02    1.02 ^ input1/Z (BUF_X1)
+                                         net11 (net)
+                  0.01    0.00    1.02 ^ _0962_/A (INV_X1)
+     1    5.67    0.01    0.01    1.03 v _0962_/ZN (INV_X1)
+                                         _0213_ (net)
+                  0.01    0.00    1.03 v _0963_/A1 (NOR2_X4)
+    10   23.54    0.03    0.04    1.07 ^ _0963_/ZN (NOR2_X4)
+                                         fifo_mem.rd_en (net)
+                  0.03    0.00    1.07 ^ _1639_/A (HA_X1)
+     2    5.54    0.02    0.05    1.12 ^ _1639_/CO (HA_X1)
+                                         _0883_ (net)
+                  0.02    0.00    1.12 ^ _1640_/B (HA_X1)
+     3    6.22    0.04    0.07    1.19 ^ _1640_/S (HA_X1)
+                                         rd_bin_next[1] (net)
+                  0.04    0.00    1.19 ^ _0919_/A (XOR2_X1)
+     1    2.33    0.02    0.06    1.25 ^ _0919_/Z (XOR2_X1)
+                                         _0174_ (net)
+                  0.02    0.00    1.25 ^ _0920_/A (XNOR2_X1)
+     1    1.88    0.02    0.04    1.29 ^ _0920_/ZN (XNOR2_X1)
+                                         _0175_ (net)
+                  0.02    0.00    1.29 ^ _0921_/A2 (NAND2_X1)
+     1    1.75    0.01    0.02    1.31 v _0921_/ZN (NAND2_X1)
+                                         _0176_ (net)
+                  0.01    0.00    1.31 v _0928_/A1 (NOR2_X1)
+     1    1.75    0.02    0.02    1.33 ^ _0928_/ZN (NOR2_X1)
+                                         _0183_ (net)
+                  0.02    0.00    1.33 ^ _0936_/A1 (NAND3_X1)
+     1    1.70    0.01    0.02    1.35 v _0936_/ZN (NAND3_X1)
+                                         _0191_ (net)
+                  0.01    0.00    1.35 v _0937_/A (INV_X1)
+     1    1.32    0.01    0.01    1.36 ^ _0937_/ZN (INV_X1)
+                                         _0000_ (net)
+                  0.01    0.00    1.36 ^ empty_check.empty$_DFF_PN1_/D (DFFS_X2)
+                                  1.36   data arrival time
+
+                  0.00   14.00   14.00   clock rd_clk (rise edge)
+                          0.00   14.00   clock network delay (ideal)
+                         -0.10   13.90   clock uncertainty
+                          0.00   13.90   clock reconvergence pessimism
+                                 13.90 ^ empty_check.empty$_DFF_PN1_/CK (DFFS_X2)
+                         -0.03   13.87   library setup time
+                                 13.87   data required time
+-----------------------------------------------------------------------------
+                                 13.87   data required time
+                                 -1.36   data arrival time
+-----------------------------------------------------------------------------
+                                 12.51   slack (MET)
+
+
+Startpoint: wr_en (input port clocked by wr_clk)
+Endpoint: full_check.full$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by wr_clk)
+Path Group: wr_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock wr_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          1.00    1.00 ^ input external delay
+     1    1.16    0.00    0.00    1.00 ^ wr_en (in)
+                                         wr_en (net)
+                  0.00    0.00    1.00 ^ input3/A (BUF_X1)
+     1    1.79    0.01    0.02    1.02 ^ input3/Z (BUF_X1)
+                                         net13 (net)
+                  0.01    0.00    1.02 ^ _0909_/A (INV_X1)
+     1    5.63    0.01    0.01    1.03 v _0909_/ZN (INV_X1)
+                                         _0167_ (net)
+                  0.01    0.00    1.03 v _0910_/A1 (NOR2_X4)
+     2   15.63    0.02    0.03    1.06 ^ _0910_/ZN (NOR2_X4)
+                                         _0906_ (net)
+                  0.02    0.00    1.06 ^ _1652_/B (HA_X1)
+     2    5.55    0.02    0.05    1.11 ^ _1652_/CO (HA_X1)
+                                         _0907_ (net)
+                  0.02    0.00    1.11 ^ _1653_/B (HA_X1)
+     3    6.56    0.04    0.07    1.18 ^ _1653_/S (HA_X1)
+                                         wr_bin_next[1] (net)
+                  0.04    0.00    1.18 ^ _0944_/A (XNOR2_X1)
+     1    2.63    0.02    0.05    1.23 ^ _0944_/ZN (XNOR2_X1)
+                                         _0196_ (net)
+                  0.02    0.00    1.23 ^ _0945_/B (XNOR2_X1)
+     1    1.47    0.01    0.02    1.25 v _0945_/ZN (XNOR2_X1)
+                                         _0197_ (net)
+                  0.01    0.00    1.25 v _0948_/A1 (NOR2_X1)
+     1    1.82    0.02    0.02    1.28 ^ _0948_/ZN (NOR2_X1)
+                                         _0200_ (net)
+                  0.02    0.00    1.28 ^ _0955_/A2 (NAND3_X1)
+     1    1.51    0.01    0.02    1.30 v _0955_/ZN (NAND3_X1)
+                                         _0207_ (net)
+                  0.01    0.00    1.30 v _0961_/A1 (NOR2_X1)
+     1    1.68    0.02    0.02    1.32 ^ _0961_/ZN (NOR2_X1)
+                                         _0001_ (net)
+                  0.02    0.00    1.32 ^ full_check.full$_DFF_PN0_/D (DFFR_X1)
+                                  1.32   data arrival time
+
+                  0.00   10.00   10.00   clock wr_clk (rise edge)
+                          0.00   10.00   clock network delay (ideal)
+                         -0.10    9.90   clock uncertainty
+                          0.00    9.90   clock reconvergence pessimism
+                                  9.90 ^ full_check.full$_DFF_PN0_/CK (DFFR_X1)
+                         -0.03    9.87   library setup time
+                                  9.87   data required time
+-----------------------------------------------------------------------------
+                                  9.87   data required time
+                                 -1.32   data arrival time
+-----------------------------------------------------------------------------
+                                  8.54   slack (MET)
+
+
+
+==========================================================================
+resizer report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rd_en (input port clocked by rd_clk)
+Endpoint: empty_check.empty$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by rd_clk)
+Path Group: rd_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock rd_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          1.00    1.00 ^ input external delay
+     1    1.16    0.00    0.00    1.00 ^ rd_en (in)
+                                         rd_en (net)
+                  0.00    0.00    1.00 ^ input1/A (BUF_X1)
+     1    1.78    0.01    0.02    1.02 ^ input1/Z (BUF_X1)
+                                         net11 (net)
+                  0.01    0.00    1.02 ^ _0962_/A (INV_X1)
+     1    5.67    0.01    0.01    1.03 v _0962_/ZN (INV_X1)
+                                         _0213_ (net)
+                  0.01    0.00    1.03 v _0963_/A1 (NOR2_X4)
+    10   23.54    0.03    0.04    1.07 ^ _0963_/ZN (NOR2_X4)
+                                         fifo_mem.rd_en (net)
+                  0.03    0.00    1.07 ^ _1639_/A (HA_X1)
+     2    5.54    0.02    0.05    1.12 ^ _1639_/CO (HA_X1)
+                                         _0883_ (net)
+                  0.02    0.00    1.12 ^ _1640_/B (HA_X1)
+     3    6.22    0.04    0.07    1.19 ^ _1640_/S (HA_X1)
+                                         rd_bin_next[1] (net)
+                  0.04    0.00    1.19 ^ _0919_/A (XOR2_X1)
+     1    2.33    0.02    0.06    1.25 ^ _0919_/Z (XOR2_X1)
+                                         _0174_ (net)
+                  0.02    0.00    1.25 ^ _0920_/A (XNOR2_X1)
+     1    1.88    0.02    0.04    1.29 ^ _0920_/ZN (XNOR2_X1)
+                                         _0175_ (net)
+                  0.02    0.00    1.29 ^ _0921_/A2 (NAND2_X1)
+     1    1.75    0.01    0.02    1.31 v _0921_/ZN (NAND2_X1)
+                                         _0176_ (net)
+                  0.01    0.00    1.31 v _0928_/A1 (NOR2_X1)
+     1    1.75    0.02    0.02    1.33 ^ _0928_/ZN (NOR2_X1)
+                                         _0183_ (net)
+                  0.02    0.00    1.33 ^ _0936_/A1 (NAND3_X1)
+     1    1.70    0.01    0.02    1.35 v _0936_/ZN (NAND3_X1)
+                                         _0191_ (net)
+                  0.01    0.00    1.35 v _0937_/A (INV_X1)
+     1    1.32    0.01    0.01    1.36 ^ _0937_/ZN (INV_X1)
+                                         _0000_ (net)
+                  0.01    0.00    1.36 ^ empty_check.empty$_DFF_PN1_/D (DFFS_X2)
+                                  1.36   data arrival time
+
+                  0.00   14.00   14.00   clock rd_clk (rise edge)
+                          0.00   14.00   clock network delay (ideal)
+                         -0.10   13.90   clock uncertainty
+                          0.00   13.90   clock reconvergence pessimism
+                                 13.90 ^ empty_check.empty$_DFF_PN1_/CK (DFFS_X2)
+                         -0.03   13.87   library setup time
+                                 13.87   data required time
+-----------------------------------------------------------------------------
+                                 13.87   data required time
+                                 -1.36   data arrival time
+-----------------------------------------------------------------------------
+                                 12.51   slack (MET)
+
+
+Startpoint: wr_en (input port clocked by wr_clk)
+Endpoint: full_check.full$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by wr_clk)
+Path Group: wr_clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock wr_clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          1.00    1.00 ^ input external delay
+     1    1.16    0.00    0.00    1.00 ^ wr_en (in)
+                                         wr_en (net)
+                  0.00    0.00    1.00 ^ input3/A (BUF_X1)
+     1    1.79    0.01    0.02    1.02 ^ input3/Z (BUF_X1)
+                                         net13 (net)
+                  0.01    0.00    1.02 ^ _0909_/A (INV_X1)
+     1    5.63    0.01    0.01    1.03 v _0909_/ZN (INV_X1)
+                                         _0167_ (net)
+                  0.01    0.00    1.03 v _0910_/A1 (NOR2_X4)
+     2   15.63    0.02    0.03    1.06 ^ _0910_/ZN (NOR2_X4)
+                                         _0906_ (net)
+                  0.02    0.00    1.06 ^ _1652_/B (HA_X1)
+     2    5.55    0.02    0.05    1.11 ^ _1652_/CO (HA_X1)
+                                         _0907_ (net)
+                  0.02    0.00    1.11 ^ _1653_/B (HA_X1)
+     3    6.56    0.04    0.07    1.18 ^ _1653_/S (HA_X1)
+                                         wr_bin_next[1] (net)
+                  0.04    0.00    1.18 ^ _0944_/A (XNOR2_X1)
+     1    2.63    0.02    0.05    1.23 ^ _0944_/ZN (XNOR2_X1)
+                                         _0196_ (net)
+                  0.02    0.00    1.23 ^ _0945_/B (XNOR2_X1)
+     1    1.47    0.01    0.02    1.25 v _0945_/ZN (XNOR2_X1)
+                                         _0197_ (net)
+                  0.01    0.00    1.25 v _0948_/A1 (NOR2_X1)
+     1    1.82    0.02    0.02    1.28 ^ _0948_/ZN (NOR2_X1)
+                                         _0200_ (net)
+                  0.02    0.00    1.28 ^ _0955_/A2 (NAND3_X1)
+     1    1.51    0.01    0.02    1.30 v _0955_/ZN (NAND3_X1)
+                                         _0207_ (net)
+                  0.01    0.00    1.30 v _0961_/A1 (NOR2_X1)
+     1    1.68    0.02    0.02    1.32 ^ _0961_/ZN (NOR2_X1)
+                                         _0001_ (net)
+                  0.02    0.00    1.32 ^ full_check.full$_DFF_PN0_/D (DFFR_X1)
+                                  1.32   data arrival time
+
+                  0.00   10.00   10.00   clock wr_clk (rise edge)
+                          0.00   10.00   clock network delay (ideal)
+                         -0.10    9.90   clock uncertainty
+                          0.00    9.90   clock reconvergence pessimism
+                                  9.90 ^ full_check.full$_DFF_PN0_/CK (DFFR_X1)
+                         -0.03    9.87   library setup time
+                                  9.87   data required time
+-----------------------------------------------------------------------------
+                                  9.87   data required time
+                                 -1.32   data arrival time
+-----------------------------------------------------------------------------
+                                  8.54   slack (MET)
+
+
+
+==========================================================================
+resizer report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+resizer max_slew_check_slack
+--------------------------------------------------------------------------
+0.14665870368480682
+
+==========================================================================
+resizer max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+resizer max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.7387
+
+==========================================================================
+resizer max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+resizer max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+resizer max_capacitance_check_slack
+--------------------------------------------------------------------------
+18.695947647094727
+
+==========================================================================
+resizer max_capacitance_check_limit
+--------------------------------------------------------------------------
+25.253299713134766
+
+==========================================================================
+resizer max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.7403
+
+==========================================================================
+resizer max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+resizer max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+resizer max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+resizer setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+resizer hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+resizer report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: empty_check.empty$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by rd_clk)
+Endpoint: empty_check.empty$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by rd_clk)
+Path Group: rd_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock rd_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ empty_check.empty$_DFF_PN1_/CK (DFFS_X2)
+   0.10    0.10 v empty_check.empty$_DFF_PN1_/Q (DFFS_X2)
+   0.05    0.14 ^ _0963_/ZN (NOR2_X4)
+   0.05    0.19 ^ _1639_/CO (HA_X1)
+   0.07    0.26 ^ _1640_/S (HA_X1)
+   0.06    0.32 ^ _0919_/Z (XOR2_X1)
+   0.04    0.36 ^ _0920_/ZN (XNOR2_X1)
+   0.02    0.38 v _0921_/ZN (NAND2_X1)
+   0.02    0.40 ^ _0928_/ZN (NOR2_X1)
+   0.02    0.42 v _0936_/ZN (NAND3_X1)
+   0.01    0.43 ^ _0937_/ZN (INV_X1)
+   0.00    0.43 ^ empty_check.empty$_DFF_PN1_/D (DFFS_X2)
+           0.43   data arrival time
+
+  14.00   14.00   clock rd_clk (rise edge)
+   0.00   14.00   clock network delay (ideal)
+  -0.10   13.90   clock uncertainty
+   0.00   13.90   clock reconvergence pessimism
+          13.90 ^ empty_check.empty$_DFF_PN1_/CK (DFFS_X2)
+  -0.03   13.87   library setup time
+          13.87   data required time
+---------------------------------------------------------
+          13.87   data required time
+          -0.43   data arrival time
+---------------------------------------------------------
+          13.44   slack (MET)
+
+
+Startpoint: full_check.full$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by wr_clk)
+Endpoint: full_check.full$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by wr_clk)
+Path Group: wr_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock wr_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ full_check.full$_DFF_PN0_/CK (DFFR_X1)
+   0.09    0.09 v full_check.full$_DFF_PN0_/Q (DFFR_X1)
+   0.04    0.13 ^ _0910_/ZN (NOR2_X4)
+   0.05    0.18 ^ _1652_/CO (HA_X1)
+   0.07    0.25 ^ _1653_/S (HA_X1)
+   0.05    0.30 ^ _0944_/ZN (XNOR2_X1)
+   0.02    0.32 v _0945_/ZN (XNOR2_X1)
+   0.02    0.35 ^ _0948_/ZN (NOR2_X1)
+   0.02    0.37 v _0955_/ZN (NAND3_X1)
+   0.02    0.39 ^ _0961_/ZN (NOR2_X1)
+   0.00    0.39 ^ full_check.full$_DFF_PN0_/D (DFFR_X1)
+           0.39   data arrival time
+
+  10.00   10.00   clock wr_clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+  -0.10    9.90   clock uncertainty
+   0.00    9.90   clock reconvergence pessimism
+           9.90 ^ full_check.full$_DFF_PN0_/CK (DFFR_X1)
+  -0.03    9.87   library setup time
+           9.87   data required time
+---------------------------------------------------------
+           9.87   data required time
+          -0.39   data arrival time
+---------------------------------------------------------
+           9.47   slack (MET)
+
+
+
+==========================================================================
+resizer report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: sync_wr_ptr.sync_stage1[4]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by rd_clk)
+Endpoint: sync_wr_ptr.sync_out[4]$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by rd_clk)
+Path Group: rd_clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock rd_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ sync_wr_ptr.sync_stage1[4]$_DFF_PN0_/CK (DFFR_X1)
+   0.08    0.08 v sync_wr_ptr.sync_stage1[4]$_DFF_PN0_/Q (DFFR_X1)
+   0.03    0.11 v hold10/Z (CLKBUF_X1)
+   0.00    0.11 v sync_wr_ptr.sync_out[4]$_DFF_PN0_/D (DFFR_X1)
+           0.11   data arrival time
+
+   0.00    0.00   clock rd_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10   clock uncertainty
+   0.00    0.10   clock reconvergence pessimism
+           0.10 ^ sync_wr_ptr.sync_out[4]$_DFF_PN0_/CK (DFFR_X1)
+   0.00    0.10   library hold time
+           0.10   data required time
+---------------------------------------------------------
+           0.10   data required time
+          -0.11   data arrival time
+---------------------------------------------------------
+           0.01   slack (MET)
+
+
+Startpoint: fifo_mem.memory[3][2]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by wr_clk)
+Endpoint: fifo_mem.memory[3][2]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by wr_clk)
+Path Group: wr_clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock wr_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ fifo_mem.memory[3][2]$_DFFE_PP_/CK (DFF_X1)
+   0.08    0.08 v fifo_mem.memory[3][2]$_DFFE_PP_/Q (DFF_X1)
+   0.02    0.09 ^ _1103_/ZN (INV_X1)
+   0.01    0.11 v _1532_/ZN (OAI21_X1)
+   0.00    0.11 v fifo_mem.memory[3][2]$_DFFE_PP_/D (DFF_X1)
+           0.11   data arrival time
+
+   0.00    0.00   clock wr_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10   clock uncertainty
+   0.00    0.10   clock reconvergence pessimism
+           0.10 ^ fifo_mem.memory[3][2]$_DFFE_PP_/CK (DFF_X1)
+   0.00    0.10   library hold time
+           0.10   data required time
+---------------------------------------------------------
+           0.10   data required time
+          -0.11   data arrival time
+---------------------------------------------------------
+           0.01   slack (MET)
+
+
+
+==========================================================================
+resizer critical path target clock latency max path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+resizer critical path target clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+resizer critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+resizer critical path delay
+--------------------------------------------------------------------------
+1.3213
+
+==========================================================================
+resizer critical path slack
+--------------------------------------------------------------------------
+8.5439
+
+==========================================================================
+resizer slack div critical path delay
+--------------------------------------------------------------------------
+646.628321
+
+==========================================================================
+resizer report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.20e-04   2.76e-05   1.38e-05   2.62e-04  43.4%
+Combinational          1.65e-04   1.54e-04   2.29e-05   3.42e-04  56.6%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.85e-04   1.82e-04   3.67e-05   6.03e-04 100.0%
+                          63.8%      30.1%       6.1%
