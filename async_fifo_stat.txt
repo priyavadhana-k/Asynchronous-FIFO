@@ -1,0 +1,151 @@
+15. Printing statistics.
+
+=== $paramod$823999466288c90fc66a121a247ad477cc27bb8d\fifo_memory ===
+
+   Number of wires:                 85
+   Number of wire bits:            332
+   Number of public wires:          24
+   Number of public wire bits:     156
+   Number of ports:                  8
+   Number of port bits:             28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                312
+     $_AND_                         40
+     $_DFFE_PP_                    136
+     $_MUX_                        132
+     $_NOT_                          4
+
+=== $paramod\fifo_empty\PTR_WIDTH=s32'00000000000000000000000000000101 ===
+
+   Number of wires:                 10
+   Number of wire bits:             23
+   Number of public wires:           5
+   Number of public wire bits:      13
+   Number of ports:                  5
+   Number of port bits:             13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     $_DFF_PN1_                      1
+     $_NOT_                          1
+     $_OR_                           4
+     $_XOR_                          5
+
+=== $paramod\fifo_full\PTR_WIDTH=s32'00000000000000000000000000000101 ===
+
+   Number of wires:                 11
+   Number of wire bits:             25
+   Number of public wires:           5
+   Number of public wire bits:      13
+   Number of ports:                  5
+   Number of port bits:             13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 13
+     $_DFF_PN0_                      1
+     $_NOT_                          3
+     $_OR_                           4
+     $_XOR_                          5
+
+=== $paramod\read_pointer\ADDR_WIDTH=s32'00000000000000000000000000000100 ===
+
+   Number of wires:                 12
+   Number of wire bits:             32
+   Number of public wires:           9
+   Number of public wire bits:      25
+   Number of ports:                  8
+   Number of port bits:             24
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 25
+     $_AND_                          6
+     $_DFF_PN0_                      5
+     $_NOT_                          1
+     $_XOR_                         13
+
+=== $paramod\synchronizer\WIDTH=s32'00000000000000000000000000000101 ===
+
+   Number of wires:                  5
+   Number of wire bits:             17
+   Number of public wires:           5
+   Number of public wire bits:      17
+   Number of ports:                  4
+   Number of port bits:             12
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 10
+     $_DFF_PN0_                     10
+
+=== $paramod\write_pointer\ADDR_WIDTH=s32'00000000000000000000000000000100 ===
+
+   Number of wires:                 12
+   Number of wire bits:             32
+   Number of public wires:           9
+   Number of public wire bits:      25
+   Number of ports:                  8
+   Number of port bits:             24
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 25
+     $_AND_                          6
+     $_DFF_PN0_                      5
+     $_NOT_                          1
+     $_XOR_                         13
+
+=== async_fifo ===
+
+   Number of wires:                 25
+   Number of wire bits:             85
+   Number of public wires:          23
+   Number of public wire bits:      83
+   Number of ports:                  9
+   Number of port bits:             23
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     $_AND_                          2
+     $_NOT_                          2
+     $paramod$823999466288c90fc66a121a247ad477cc27bb8d\fifo_memory      1
+     $paramod\fifo_empty\PTR_WIDTH=s32'00000000000000000000000000000101      1
+     $paramod\fifo_full\PTR_WIDTH=s32'00000000000000000000000000000101      1
+     $paramod\read_pointer\ADDR_WIDTH=s32'00000000000000000000000000000100      1
+     $paramod\synchronizer\WIDTH=s32'00000000000000000000000000000101      2
+     $paramod\write_pointer\ADDR_WIDTH=s32'00000000000000000000000000000100      1
+
+=== design hierarchy ===
+
+   async_fifo                        1
+     $paramod$823999466288c90fc66a121a247ad477cc27bb8d\fifo_memory      1
+     $paramod\fifo_empty\PTR_WIDTH=s32'00000000000000000000000000000101      1
+     $paramod\fifo_full\PTR_WIDTH=s32'00000000000000000000000000000101      1
+     $paramod\read_pointer\ADDR_WIDTH=s32'00000000000000000000000000000100      1
+     $paramod\synchronizer\WIDTH=s32'00000000000000000000000000000101      2
+     $paramod\write_pointer\ADDR_WIDTH=s32'00000000000000000000000000000100      1
+
+   Number of wires:                165
+   Number of wire bits:            563
+   Number of public wires:          85
+   Number of public wire bits:     349
+   Number of ports:                 51
+   Number of port bits:            149
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                410
+     $_AND_                         54
+     $_DFFE_PP_                    136
+     $_DFF_PN0_                     31
+     $_DFF_PN1_                      1
+     $_MUX_                        132
+     $_NOT_                         12
+     $_OR_                           8
+     $_XOR_                         36
+
